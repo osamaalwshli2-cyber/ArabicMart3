@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ChevronLeft, Filter } from "lucide-react";
 import { Link } from "wouter";
 import type { Product, Category } from "@shared/schema";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 function ProductSkeleton() {
   return (
@@ -29,13 +29,22 @@ function ProductSkeleton() {
 
 export default function Home() {
   const [location] = useLocation();
-  const searchParams = new URLSearchParams(location.split("?")[1] || "");
-  const searchQuery = searchParams.get("search") || "";
-  const categoryFilter = searchParams.get("category") || "";
-  const featuredFilter = searchParams.get("featured") === "true";
-
+  const [searchQuery, setSearchQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [priceRange, setPriceRange] = useState("all");
+
+  // Parse URL on mount and location change
+  const parseUrlParams = () => {
+    const searchParams = new URLSearchParams(location.split("?")[1] || "");
+    setSearchQuery(searchParams.get("search") || "");
+    setCategoryFilter(searchParams.get("category") || "");
+  };
+
+  // Update when location changes
+  useEffect(() => {
+    parseUrlParams();
+  }, [location]);
 
   const { data: products, isLoading: productsLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
