@@ -392,11 +392,11 @@ export default function Checkout() {
                   <div className="space-y-3 max-h-48 overflow-y-auto">
                     {items.map((item) => (
                       <div key={item.productId} className="flex gap-3">
-                        <div className="w-16 h-16 rounded-md overflow-hidden bg-white flex-shrink-0">
+                        <div className="w-16 h-16 rounded-md overflow-hidden bg-muted flex-shrink-0">
                           <img
                             src={item.product.images?.[0] || "https://placehold.co/64x64/e2e8f0/64748b?text=صورة"}
                             alt={item.product.nameAr}
-                            className="w-full h-full object-contain"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="flex-1 min-w-0">

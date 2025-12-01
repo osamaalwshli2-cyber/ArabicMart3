@@ -350,11 +350,11 @@ export default function AdminProducts() {
                 {products.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell>
-                      <div className="w-12 h-12 rounded-md overflow-hidden bg-white">
+                      <div className="w-12 h-12 rounded-md overflow-hidden bg-muted">
                         <img
                           src={product.images?.[0] || "https://placehold.co/48x48/e2e8f0/64748b?text=صورة"}
                           alt={product.nameAr}
-                          className="w-full h-full object-contain"
+                          className="w-full h-full object-cover"
                         />
                       </div>
                     </TableCell>
