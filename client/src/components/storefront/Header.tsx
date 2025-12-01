@@ -132,12 +132,12 @@ export function Header() {
               <Button variant="ghost" size="icon" className="text-white hover:bg-orange-700 relative">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
-                  <Badge
-                    className="absolute -top-1 -left-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-orange-800 text-white"
+                  <span
+                    className="absolute -top-1 -left-1 text-xs text-white font-bold"
                     data-testid="badge-cart-count"
                   >
                     {itemCount}
-                  </Badge>
+                  </span>
                 )}
               </Button>
             </Link>
