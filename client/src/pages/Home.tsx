@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import { Header } from "@/components/storefront/Header";
 import { Footer } from "@/components/storefront/Footer";
 import { HeroSection } from "@/components/storefront/HeroSection";
@@ -29,18 +29,20 @@ function ProductSkeleton() {
 
 export default function Home() {
   const [location] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [featuredFilter, setFeaturedFilter] = useState(false);
+  const search = useSearch();
+  const searchParams = new URLSearchParams(search);
+  
+  const [searchQuery] = useState(() => searchParams.get("search") || "");
+  const [categoryFilter] = useState(() => searchParams.get("category") || "");
+  const [featuredFilter] = useState(() => searchParams.get("featured") === "true");
   const [sortBy, setSortBy] = useState("newest");
   const [priceRange, setPriceRange] = useState("all");
 
-  useEffect(() => {
-    const searchParams = new URLSearchParams(location.split("?")[1] || "");
-    setSearchQuery(searchParams.get("search") || "");
-    setCategoryFilter(searchParams.get("category") || "");
-    setFeaturedFilter(searchParams.get("featured") === "true");
-  }, [location]);
+  // Re-run filtering when search params change
+  const params = new URLSearchParams(search);
+  const currentSearch = params.get("search") || "";
+  const currentCategory = params.get("category") || "";
+  const currentFeatured = params.get("featured") === "true";
 
   const { data: products, isLoading: productsLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -55,19 +57,19 @@ export default function Home() {
     
     let result = [...products];
 
-    if (searchQuery) {
+    if (currentSearch) {
       result = result.filter(
         (p) =>
-          p.nameAr.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.descriptionAr?.toLowerCase().includes(searchQuery.toLowerCase())
+          p.nameAr.toLowerCase().includes(currentSearch.toLowerCase()) ||
+          p.descriptionAr?.toLowerCase().includes(currentSearch.toLowerCase())
       );
     }
 
-    if (categoryFilter && categoryFilter !== "all") {
-      result = result.filter((p) => p.categoryId === parseInt(categoryFilter));
+    if (currentCategory && currentCategory !== "all") {
+      result = result.filter((p) => p.categoryId === parseInt(currentCategory));
     }
 
-    if (featuredFilter) {
+    if (currentFeatured) {
       result = result.filter((p) => p.isFeatured);
     }
 
@@ -94,18 +96,18 @@ export default function Home() {
     }
 
     return result;
-  }, [products, searchQuery, categoryFilter, featuredFilter, sortBy, priceRange]);
+  }, [products, currentSearch, currentCategory, currentFeatured, sortBy, priceRange]);
 
   const featuredProducts = useMemo(() => {
     return products?.filter((p) => p.isFeatured).slice(0, 4) || [];
   }, [products]);
 
-  const showHero = !searchQuery && !categoryFilter && !featuredFilter;
-  const pageTitle = searchQuery
-    ? `نتائج البحث: "${searchQuery}"`
-    : categoryFilter && categoryFilter !== "all"
-    ? categories?.find((c) => c.id === parseInt(categoryFilter))?.nameAr || "المنتجات"
-    : featuredFilter
+  const showHero = !currentSearch && !currentCategory && !currentFeatured;
+  const pageTitle = currentSearch
+    ? `نتائج البحث: "${currentSearch}"`
+    : currentCategory && currentCategory !== "all"
+    ? categories?.find((c) => c.id === parseInt(currentCategory))?.nameAr || "المنتجات"
+    : currentFeatured
     ? "المنتجات المميزة"
     : null;
 
@@ -189,18 +191,17 @@ export default function Home() {
                 </SelectContent>
               </Select>
 
-              {categoryFilter !== "all" && categories && (
+              {currentCategory !== "all" && categories && (
                 <Select
-                  value={categoryFilter || "all"}
+                  value={currentCategory || "all"}
                   onValueChange={(val) => {
-                    const newParams = new URLSearchParams(location.split("?")[1] || "");
+                    const newParams = new URLSearchParams(search);
                     if (val === "all") {
                       newParams.delete("category");
                     } else {
                       newParams.set("category", val);
                     }
-                    window.history.pushState({}, "", `/?${newParams.toString()}`);
-                    window.dispatchEvent(new PopStateEvent("popstate"));
+                    window.location.href = `/?${newParams.toString()}`;
                   }}
                 >
                   <SelectTrigger className="w-40" data-testid="select-category">
