@@ -230,11 +230,11 @@ export default function AdminCategories() {
                 {categories.map((category) => (
                   <TableRow key={category.id}>
                     <TableCell>
-                      <div className="w-12 h-12 rounded-md overflow-hidden bg-muted">
+                      <div className="w-12 h-12 rounded-md overflow-hidden bg-white">
                         <img
                           src={category.imageUrl || "https://placehold.co/48x48/e2e8f0/64748b?text=صورة"}
                           alt={category.nameAr}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                         />
                       </div>
                     </TableCell>

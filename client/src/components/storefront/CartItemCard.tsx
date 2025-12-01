@@ -18,11 +18,11 @@ export function CartItemCard({ item }: CartItemCardProps) {
   return (
     <Card className="p-4">
       <div className="flex gap-4">
-        <div className="w-24 h-24 rounded-md overflow-hidden flex-shrink-0">
+        <div className="w-24 h-24 rounded-md overflow-hidden flex-shrink-0 bg-white">
           <img
             src={imageUrl}
             alt={product.nameAr}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
         </div>
         <div className="flex-1 min-w-0">
