@@ -20,7 +20,7 @@ export default function AccountMenu({ isLoggedIn, onLogout }: AccountMenuProps) 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" title="الحساب" data-testid="button-account-menu">
+        <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800" title="الحساب" data-testid="button-account-menu">
           <User className="h-5 w-5" />
         </Button>
       </DropdownMenuTrigger>

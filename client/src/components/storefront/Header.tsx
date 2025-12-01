@@ -49,13 +49,13 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-blue-900 shadow-md">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800" data-testid="button-mobile-menu">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -78,9 +78,9 @@ export function Header() {
 
             <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
               <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">D</span>
+                <span className="text-white font-bold text-xl">D</span>
               </div>
-              <span className="font-bold text-xl hidden sm:inline">Dhamar Mega Store</span>
+              <span className="font-bold text-xl text-white hidden sm:inline">Dhamar Mega Store</span>
             </Link>
           </div>
 
@@ -89,8 +89,8 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === link.href ? "text-primary" : "text-muted-foreground"
+                className={`text-sm font-medium transition-colors ${
+                  location === link.href ? "text-primary" : "text-gray-200 hover:text-white"
                 }`}
                 data-testid={`link-nav-${link.label}`}
               >
@@ -101,13 +101,13 @@ export function Header() {
 
           <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex">
             <div className="relative w-full">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600" />
               <Input
                 type="search"
                 placeholder="ابحث عن المنتجات..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pr-10 w-full"
+                className="pr-10 w-full rounded-sm"
                 data-testid="input-search"
               />
             </div>
@@ -116,17 +116,17 @@ export function Header() {
           <div className="flex items-center gap-2">
             {isLoggedIn && (
               <Link href="/my-orders" data-testid="link-orders">
-                <Button variant="ghost" size="icon" title="طلباتي">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800" title="طلباتي">
                   <Package className="h-5 w-5" />
                 </Button>
               </Link>
             )}
             <Link href="/cart" data-testid="link-cart">
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800 relative">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
                   <Badge
-                    className="absolute -top-1 -left-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                    className="absolute -top-1 -left-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-primary"
                     data-testid="badge-cart-count"
                   >
                     {itemCount}
@@ -140,13 +140,13 @@ export function Header() {
 
         <form onSubmit={handleSearch} className="md:hidden pb-3">
           <div className="relative w-full">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600" />
             <Input
               type="search"
               placeholder="ابحث عن المنتجات..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pr-10 w-full"
+              className="pr-10 w-full rounded-sm"
               data-testid="input-search-mobile"
             />
           </div>
