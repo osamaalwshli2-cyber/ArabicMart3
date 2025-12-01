@@ -120,7 +120,7 @@ export default function ProductDetails() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           <div className="space-y-4">
-            <div className="relative aspect-square rounded-lg overflow-hidden bg-muted">
+            <div className="relative h-96 rounded-lg overflow-hidden bg-muted">
               <img
                 src={images[selectedImageIndex]}
                 alt={product.nameAr}

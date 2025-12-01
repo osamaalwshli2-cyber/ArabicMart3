@@ -11,7 +11,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
   return (
     <a href={`/category/${category.id}`} data-testid={`link-category-${category.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
       <Card className="group overflow-visible hover-elevate cursor-pointer">
-        <div className="relative h-32 overflow-hidden rounded-md">
+        <div className="relative h-40 overflow-hidden rounded-md bg-muted">
           <img
             src={imageUrl}
             alt={category.nameAr}

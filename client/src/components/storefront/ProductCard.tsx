@@ -28,7 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <a href={`/product/${product.id}`} data-testid={`link-product-${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
       <Card className="group overflow-visible h-full hover-elevate cursor-pointer">
-        <div className="relative aspect-square overflow-hidden rounded-t-md">
+        <div className="relative h-64 overflow-hidden rounded-t-md bg-muted">
           <img
             src={imageUrl}
             alt={product.nameAr}
