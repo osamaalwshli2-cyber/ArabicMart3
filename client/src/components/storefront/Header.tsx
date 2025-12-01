@@ -133,7 +133,7 @@ export function Header() {
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
                   <Badge
-                    className="absolute -top-1 -left-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-primary text-white"
+                    className="absolute -top-1 -left-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-orange-800 text-white"
                     data-testid="badge-cart-count"
                   >
                     {itemCount}
