@@ -28,11 +28,11 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <a href={`/product/${product.id}`} data-testid={`link-product-${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
       <Card className="group overflow-visible h-full hover-elevate cursor-pointer">
-        <div className="relative h-64 overflow-hidden rounded-t-md bg-muted">
+        <div className="relative h-64 overflow-hidden rounded-t-md bg-muted flex items-center justify-center">
           <img
             src={imageUrl}
             alt={product.nameAr}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />
           {hasDiscount && (
