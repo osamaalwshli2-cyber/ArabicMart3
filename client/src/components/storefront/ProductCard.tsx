@@ -27,8 +27,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <a href={`/product/${product.id}`} data-testid={`link-product-${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-      <Card className="group overflow-visible h-full hover-elevate cursor-pointer">
-        <div className="relative aspect-square overflow-hidden rounded-t-md">
+      <Card className="group overflow-visible h-full hover-elevate cursor-pointer shadow-sm border">
+        <div className="relative aspect-square overflow-hidden rounded-t-md bg-white">
           <img
             src={imageUrl}
             alt={product.nameAr}
@@ -36,12 +36,12 @@ export function ProductCard({ product }: ProductCardProps) {
             loading="lazy"
           />
           {hasDiscount && (
-            <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground" data-testid={`badge-discount-${product.id}`}>
-              خصم {discountPercent}%
+            <Badge className="absolute top-2 right-2 bg-red-600 text-white" data-testid={`badge-discount-${product.id}`}>
+              -{discountPercent}%
             </Badge>
           )}
           {product.isFeatured && (
-            <Badge className="absolute top-2 left-2 bg-primary text-primary-foreground" data-testid={`badge-featured-${product.id}`}>
+            <Badge className="absolute top-2 left-2 bg-primary text-white" data-testid={`badge-featured-${product.id}`}>
               مميز
             </Badge>
           )}
@@ -61,15 +61,15 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
         <CardContent className="p-4">
-          <h3 className="font-medium text-sm line-clamp-2 mb-2 min-h-[2.5rem]" data-testid={`text-product-name-${product.id}`}>
+          <h3 className="font-medium text-sm line-clamp-2 mb-3 min-h-[2.5rem] text-gray-900" data-testid={`text-product-name-${product.id}`}>
             {product.nameAr}
           </h3>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-primary font-bold text-lg" data-testid={`text-price-${product.id}`}>
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-primary font-bold text-xl" data-testid={`text-price-${product.id}`}>
               {parseFloat(product.price).toFixed(2)} ر.س
             </span>
             {hasDiscount && (
-              <span className="text-muted-foreground line-through text-sm" data-testid={`text-original-price-${product.id}`}>
+              <span className="text-gray-500 line-through text-sm" data-testid={`text-original-price-${product.id}`}>
                 {parseFloat(product.originalPrice!).toFixed(2)} ر.س
               </span>
             )}
