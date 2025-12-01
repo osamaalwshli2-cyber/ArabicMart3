@@ -85,18 +85,25 @@ export function Header() {
           </div>
 
           <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
+            {navLinks.map((link) => {
+              const isActive = link.href === "/" 
+                ? location === "/" 
+                : location.startsWith(link.href);
+              return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  location === link.href ? "text-primary" : "text-gray-200 hover:text-white"
+                className={`text-sm font-bold transition-all px-3 py-2 rounded-md ${
+                  isActive 
+                    ? "text-white bg-orange-700 shadow-lg" 
+                    : "text-gray-100 hover:text-white hover:bg-orange-700/50"
                 }`}
                 data-testid={`link-nav-${link.label}`}
               >
                 {link.label}
               </Link>
-            ))}
+            );
+            })}
           </nav>
 
           <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex">
