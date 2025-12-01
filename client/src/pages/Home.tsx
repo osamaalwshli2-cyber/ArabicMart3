@@ -35,17 +35,11 @@ export default function Home() {
   const [sortBy, setSortBy] = useState("newest");
   const [priceRange, setPriceRange] = useState("all");
 
-  // Parse URL on mount and location change
-  const parseUrlParams = () => {
+  useEffect(() => {
     const searchParams = new URLSearchParams(location.split("?")[1] || "");
     setSearchQuery(searchParams.get("search") || "");
     setCategoryFilter(searchParams.get("category") || "");
     setFeaturedFilter(searchParams.get("featured") === "true");
-  };
-
-  // Update when location changes
-  useEffect(() => {
-    parseUrlParams();
   }, [location]);
 
   const { data: products, isLoading: productsLoading } = useQuery<Product[]>({
@@ -199,7 +193,7 @@ export default function Home() {
                 <Select
                   value={categoryFilter || "all"}
                   onValueChange={(val) => {
-                    const newParams = new URLSearchParams(searchParams);
+                    const newParams = new URLSearchParams(location.split("?")[1] || "");
                     if (val === "all") {
                       newParams.delete("category");
                     } else {
