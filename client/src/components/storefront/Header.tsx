@@ -44,8 +44,8 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "الرئيسية" },
-    { href: "/?featured=true", label: "المنتجات المميزة" },
-    { href: "/?category=all", label: "جميع الفئات" },
+    { href: "/featured", label: "المنتجات المميزة" },
+    { href: "/categories", label: "جميع الفئات" },
   ];
 
   return (

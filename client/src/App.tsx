@@ -9,6 +9,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProductDetails from "@/pages/ProductDetails";
 import FeaturedProducts from "@/pages/FeaturedProducts";
+import AllCategories from "@/pages/AllCategories";
 import CategoryProducts from "@/pages/CategoryProducts";
 import MyOrders from "@/pages/MyOrders";
 import MyAccount from "@/pages/MyAccount";
@@ -58,6 +59,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/product/:id" component={ProductDetails} />
       <Route path="/featured" component={FeaturedProducts} />
+      <Route path="/categories" component={AllCategories} />
       <Route path="/category/:id" component={CategoryProducts} />
       <Route path="/my-orders" component={MyOrders} />
       <Route path="/my-account" component={MyAccount} />
