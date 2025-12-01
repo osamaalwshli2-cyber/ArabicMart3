@@ -31,6 +31,7 @@ export default function Home() {
   const [location] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [featuredFilter, setFeaturedFilter] = useState(false);
   const [sortBy, setSortBy] = useState("newest");
   const [priceRange, setPriceRange] = useState("all");
 
@@ -39,6 +40,7 @@ export default function Home() {
     const searchParams = new URLSearchParams(location.split("?")[1] || "");
     setSearchQuery(searchParams.get("search") || "");
     setCategoryFilter(searchParams.get("category") || "");
+    setFeaturedFilter(searchParams.get("featured") === "true");
   };
 
   // Update when location changes
