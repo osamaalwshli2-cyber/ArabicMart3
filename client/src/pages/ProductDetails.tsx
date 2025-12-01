@@ -120,7 +120,7 @@ export default function ProductDetails() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           <div className="space-y-4">
-            <div className="relative rounded-lg overflow-hidden bg-muted flex items-center justify-center" style={{ minHeight: "600px" }}>
+            <div className="relative rounded-lg overflow-hidden bg-white dark:bg-slate-950 flex items-center justify-center" style={{ minHeight: "600px" }}>
               <img
                 src={images[selectedImageIndex]}
                 alt={product.nameAr}
