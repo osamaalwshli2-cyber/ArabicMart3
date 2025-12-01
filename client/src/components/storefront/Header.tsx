@@ -49,13 +49,13 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-blue-900 shadow-md">
+    <header className="sticky top-0 z-50 w-full bg-orange-600 shadow-md">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800" data-testid="button-mobile-menu">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-orange-700" data-testid="button-mobile-menu">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -116,13 +116,13 @@ export function Header() {
           <div className="flex items-center gap-2">
             {isLoggedIn && (
               <Link href="/my-orders" data-testid="link-orders">
-                <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800" title="طلباتي">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-orange-700" title="طلباتي">
                   <Package className="h-5 w-5" />
                 </Button>
               </Link>
             )}
             <Link href="/cart" data-testid="link-cart">
-              <Button variant="ghost" size="icon" className="text-white hover:bg-blue-800 relative">
+              <Button variant="ghost" size="icon" className="text-white hover:bg-orange-700 relative">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
                   <Badge
